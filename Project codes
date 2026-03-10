@@ -1,0 +1,613 @@
+Project Title: Bookstore Management System - REST API Development (Java)
+
+Client Overview: The client is a bookstore owner looking to develop a backend system that can. manage books, users (both customers and admins), and orders through a set of RESTful APIs. The goal is to provide an efficient system for browsing books, registering users, handling orders, and tracking inventory.
+
+Project Objective: To develop a set of RESTful APIs using Java (Spring Boot) that will enable the management of books, user authentication, and order processing. The system will allow customers to browse and purchase books, while admins can manage inventory and process orders. The API will interact with a database to store book and order data.
+
+Backend Requirements:
+
+1. Book Management:
+
+API Endpoints:
+
+GET/api/books: Retrieve a list of all books.
+
+GET/api/books/(id): Retrieve details of a single book.
+
+POST/api/books: Add a new book to the inventory.
+
+PUT/api/books/(id): Update an existing book's details (e.g., price, stock).
+
+DELETE/api/books/(id): Delete a book from the inventory.
+
+Book Details:
+
+Title
+
+Author(s)
+
+Genre
+
+ISBN
+
+Price
+
+Description
+
+Stock Quantity
+
+Image URL (cover image)
+
+2. User Authentication:
+
+API Endpoints:
+
+POST/api/register: Register a new user (Customer or Admin).
+
+POST/api/login: Authenticate an existing user and return a JWT token for secure API access.
+
+User Details:
+
+Name
+
+Email
+
+Password (hashed and securely stored)
+
+Role (Customer or Admin)
+
+Security:
+
+Use JWT (JSON Web Token) for user authentication.
+
+Implement Spring Security to restrict access to certain endpoints (e.g., only Admins can manage books).
+
+3. Order Management:
+
+API Endpoints:
+
+GET/api/orders: Retrieve a list of all orders (for Admin users).
+
+GET/api/orders/(id): Retrieve details of a single order.
+
+POST/api/orders: Place a new order (Customer only).
+
+PUT/api/orders/(id)/status: Update order status (Admin only).
+
+Order Details:
+
+User details (Customer Name, Email)
+
+List of ordered books (with quantity and total price)
+
+Order status (e.g., Pending, Shipped, Delivered)
+
+Payment status (mock or real integration depending on project scope)
+
+4. Database Integration:
+
+Use MySQL or MongoDB to store book, user, and order data.
+
+Establish relationships between books and orders, and users and orders.
+
+Ensure that the database structure supports easy querying, such as filtering books by genre, searching by title, and tracking order history.
+
+5. Performance and Pagination:
+
+Implement pagination for the list of books and orders to ensure the API can efficiently handle large datasets.
+
+Implement search functionality for books by title or author.
+
+6. Error Handling:
+
+Provide meaningful error messages for failed requests (e.g., 404 Not Found for a non-existent book or order).
+
+Use appropriate HTTP status codes for success (200 OK), creation (201 Created), bad requests (400 Bad Request), unauthorized access (401 Unauthorized), etc.
+
+7. API Documentation:
+
+Use Swagger to automatically generate API documentation. The documentation should describe the available endpoints, request parameters, and response formats.
+
+Include examples of successful requests and error scenarios.
+
+Project Timeline:
+
+Week 1: Set up Spring Boot project, configure MySQL or MongoDB database, and develop user authentication.
+
+Week 2: Implement Book Management APIs (CRUD operations for books) and pagination/search functionality.
+
+Week 3: Develop Order Management APIs and integrate with book inventory.
+
+Week 4: Implement error handling, testing, and final documentation.
+
+Deliverables:
+
+1. Fully functional REST API using Java (Spring Boot) for Book Management, User Authentication, and Order Processing.
+
+2. Database Integration with MySQL or MongoDB.
+
+3. Secure API using JWT for user authentication.
+
+4. Swagger API Documentation for easy consumption of endpoints.
+
+5. Testing: Unit tests and API tests for all critical endpoints (using tools like JUnit or Postman).
+
+Evaluation Criteria:
+
+Functionality: The APIs meet all core requirements, including book management, user authentication, and order processing.
+
+Security: Proper JWT-based authentication and role-based access control.
+
+Code Quality: Clean, well-structured, and maintainable code with clear documentation.
+
+Performance: Efficient handling of large datasets with pagination and filtering.
+
+Creativity: Optional features such as book reviews, book recommendations, or integration. with a real payment system would add value.
+
+Technologies:
+
+Java (Spring Boot framework)
+
+Database: MySQL or MongoDB
+
+Authentication: JWT (JSON Web Token)
+
+Security: Spring Security
+
+Documentation: Swagger
+Technologies:
+
+Java (Spring Boot framework)
+
+Database: MySQL or MongoDB
+
+evelopment
+
+Authentication: JWT (JSON Web Token)
+
+Security: Spring Security
+
+Documentation: Swagger
+
+Testing: JUnit, Postman
+
+Optional Enhancements:
+
+Payment Integration: Integrate a payment gateway like Stripe or PayPal to handle real payments for book orders.
+
+Book Reviews: Allow users to review and rate books, and integrate this functionality into the API.
+
+Admin Panel: Build an admin panel for managing books, orders, and users. This could be a separate frontend application or integrated into the backend with user roles.
+
+This Bookstore Management System REST API project will allow you to focus on building robust and scalable RESTful services using Java and Spring Boot, while also giving you practical experience with user authentication, database management, and performance optimization. Give answer this properly 
+
+Below is a clear, structured explanation and implementation plan for the Bookstore Management System – REST API (Spring Boot). You can use this as project documentation, report content, or development guide.
+
+Bookstore Management System – REST API Development (Java Spring Boot)
+1. Project Overview
+The Bookstore Management System is a backend REST API built using Spring Boot that allows a bookstore owner to manage books, users, and customer orders efficiently.
+
+The system supports two types of users:
+
+Customer
+
+Browse books
+
+Register/Login
+
+Place orders
+
+Track order status
+
+Admin
+
+Manage books (Add, update, delete)
+
+View all orders
+
+Update order status
+
+Manage inventory
+
+The system uses JWT authentication, Spring Security, and a database (MySQL or MongoDB) to securely store and manage data.
+
+2. System Architecture
+Client (Postman / Frontend App)
+          |
+          v
+REST Controllers
+          |
+          v
+Service Layer (Business Logic)
+          |
+          v
+Repository Layer (JPA / Mongo)
+          |
+          v
+Database (MySQL / MongoDB)
+Additional components:
+
+Spring Security
+
+JWT Authentication
+
+Swagger Documentation
+
+3. Technology Stack
+Component	Technology
+Backend Framework	Spring Boot
+Language	Java
+Database	MySQL / MongoDB
+Security	Spring Security
+Authentication	JWT
+ORM	Spring Data JPA
+Documentation	Swagger
+Testing	JUnit, Postman
+4. Database Design
+4.1 Book Table
+Field	Type
+id	Long
+title	String
+author	String
+genre	String
+isbn	String
+price	Double
+description	String
+stockQuantity	Integer
+imageUrl	String
+4.2 User Table
+Field	Type
+id	Long
+name	String
+email	String
+password	String (hashed)
+role	Enum (ADMIN / CUSTOMER)
+4.3 Order Table
+Field	Type
+id	Long
+userId	Long
+totalPrice	Double
+orderStatus	Enum
+paymentStatus	String
+4.4 OrderItems Table
+Field	Type
+id	Long
+orderId	Long
+bookId	Long
+quantity	Integer
+price	Double
+5. API Endpoints
+5.1 Book Management APIs
+Get All Books
+GET /api/books
+Features:
+
+Pagination
+
+Search by title/author
+
+Example:
+
+GET /api/books?page=0&size=10
+Response:
+
+[
+ {
+   "id":1,
+   "title":"Java Programming",
+   "author":"James Gosling",
+   "price":499
+ }
+]
+Get Book by ID
+GET /api/books/{id}
+Example:
+
+GET /api/books/5
+Add New Book (Admin Only)
+POST /api/books
+Request:
+
+{
+ "title":"Spring Boot Guide",
+ "author":"John Smith",
+ "genre":"Programming",
+ "isbn":"123456789",
+ "price":599,
+ "description":"Complete Spring Boot Guide",
+ "stockQuantity":50,
+ "imageUrl":"image_link"
+}
+Response:
+
+201 Created
+Update Book
+PUT /api/books/{id}
+Admin can update:
+
+Price
+
+Stock
+
+Description
+
+Delete Book
+DELETE /api/books/{id}
+Admin only.
+
+6. User Authentication APIs
+Register User
+POST /api/register
+Request:
+
+{
+ "name":"Rahul Sharma",
+ "email":"rahul@email.com",
+ "password":"password123",
+ "role":"CUSTOMER"
+}
+Password stored using BCrypt hashing.
+
+Login User
+POST /api/login
+Request:
+
+{
+ "email":"rahul@email.com",
+ "password":"password123"
+}
+Response:
+
+{
+ "token":"JWT_TOKEN_HERE"
+}
+7. JWT Security Implementation
+Flow
+1 User logs in
+2 Server validates credentials
+3 Server generates JWT token
+4 Client sends token in headers
+
+Header example:
+
+Authorization: Bearer JWT_TOKEN
+Role-Based Access Control
+Endpoint	Role
+Manage Books	ADMIN
+Place Order	CUSTOMER
+View All Orders	ADMIN
+Implemented using:
+
+@PreAuthorize("hasRole('ADMIN')")
+8. Order Management APIs
+Place Order
+POST /api/orders
+Customer only.
+
+Request:
+
+{
+ "books":[
+   {
+     "bookId":1,
+     "quantity":2
+   },
+   {
+     "bookId":3,
+     "quantity":1
+   }
+ ]
+}
+System will:
+
+1 Check book stock
+2 Reduce inventory
+3 Calculate total price
+4 Save order
+
+Get All Orders
+GET /api/orders
+Admin only.
+
+Get Order By ID
+GET /api/orders/{id}
+Update Order Status
+PUT /api/orders/{id}/status
+Example:
+
+{
+ "status":"SHIPPED"
+}
+Possible statuses:
+
+Pending
+
+Shipped
+
+Delivered
+
+9. Pagination & Search
+Pagination example:
+
+GET /api/books?page=0&size=10
+Search example:
+
+GET /api/books/search?title=java
+Repository example:
+
+Page<Book> findByTitleContaining(String title, Pageable pageable);
+10. Error Handling
+Use Global Exception Handler
+
+@ControllerAdvice
+public class GlobalExceptionHandler {
+}
+Example responses:
+
+404 Not Found
+{
+ "message":"Book not found"
+}
+401 Unauthorized
+{
+ "message":"Invalid JWT Token"
+}
+400 Bad Request
+{
+ "message":"Invalid request parameters"
+}
+11. Swagger API Documentation
+Swagger allows testing APIs in browser.
+
+Dependency:
+
+springdoc-openapi-ui
+Swagger URL:
+
+http://localhost:8080/swagger-ui.html
+Features:
+
+API list
+
+Request examples
+
+Response formats
+
+Authentication support
+
+12. Project Folder Structure
+bookstore-api
+│
+├── controller
+│   ├── BookController
+│   ├── AuthController
+│   └── OrderController
+│
+├── service
+│   ├── BookService
+│   ├── UserService
+│   └── OrderService
+│
+├── repository
+│   ├── BookRepository
+│   ├── UserRepository
+│   └── OrderRepository
+│
+├── model
+│   ├── Book
+│   ├── User
+│   ├── Order
+│   └── OrderItem
+│
+├── security
+│   ├── JwtUtil
+│   ├── JwtFilter
+│   └── SecurityConfig
+│
+├── exception
+│   └── GlobalExceptionHandler
+│
+└── BookstoreApplication.java
+13. Testing
+Tools
+Postman
+
+JUnit
+
+Spring Boot Test
+
+Unit Testing Example
+@Test
+void testGetBookById() {
+   Book book = bookService.getBookById(1L);
+   assertNotNull(book);
+}
+14. Performance Optimization
+Implemented features:
+
+Pagination
+
+Indexing (ISBN, Title)
+
+Efficient queries
+
+Example:
+
+Pageable pageable = PageRequest.of(page, size);
+15. Optional Enhancements
+1 Book Reviews
+API:
+
+POST /api/books/{id}/review
+Fields:
+
+Rating
+
+Comment
+
+UserId
+
+2 Book Recommendation
+Based on:
+
+Genre
+
+Purchase history
+
+3 Payment Integration
+Possible gateways:
+
+Stripe
+
+PayPal
+
+Razorpay
+
+4 Admin Dashboard
+Frontend using:
+
+React
+
+Angular
+
+Features:
+
+Book management
+
+Order tracking
+
+Sales analytics
+
+16. Project Timeline
+Week	Tasks
+Week 1	Project setup, database, authentication
+Week 2	Book APIs + pagination
+Week 3	Order APIs + inventory
+Week 4	Security, testing, documentation
+17. Deliverables
+Fully functional REST API
+
+Secure JWT authentication
+
+Database integration
+
+Swagger API documentation
+
+Unit and API tests
+
+Clean and maintainable code
+
+18. Conclusion
+The Bookstore Management System REST API provides a scalable backend solution for managing books, users, and orders. By using Spring Boot, JWT authentication, and RESTful design principles, the system ensures security, performance, and maintainability.
+
+This project demonstrates real-world backend development skills including:
+
+REST API design
+
+Authentication & authorization
+
+Database modeling
+
+Error handling
+
+API documentation
